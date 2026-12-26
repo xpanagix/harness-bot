@@ -2,71 +2,65 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
-> One backend, one polished client. Deep research, multi-agent orchestration, and hands-on execution — right in your pocket.
+> One backend, one polished app. Deep research, multi-agent orchestration, and hands-on execution — right in your pocket.
 
-![Star Bot dark chat canvas](docs/screenshots/chat-dark.jpg)
+## Full Demo
 
-[Watch the full demo (108s, MP4)](docs/demo.mp4) · [Agent roster & session drawer](docs/screenshots/agents-drawer.jpg) · [Scheduled automations](docs/screenshots/automation-scheduler.jpg) · [Light theme](docs/screenshots/chat-light.jpg)
+**[▶ Watch the full demo video (108s · MP4 · 24 MB)](docs/demo.mp4)**
+
+The video lives at `docs/demo.mp4` in this repo — click to play in the browser or download it. Here are stills taken straight from it.
+
+| Light chat canvas | Dark answer canvas |
+| :---: | :---: |
+| <img src="docs/screenshots/01-chat-light.jpg" width="260"> | <img src="docs/screenshots/10-chat-dark.jpg" width="260"> |
+
+| Tables & code rendering | Attachment sheet (file / album / camera) |
+| :---: | :---: |
+| <img src="docs/screenshots/02-markdown-render.jpg" width="260"> | <img src="docs/screenshots/03-attachments.jpg" width="260"> |
+
+| Session drawer & agent roster | Dark settings |
+| :---: | :---: |
+| <img src="docs/screenshots/07-agent-drawer.jpg" width="260"> | <img src="docs/screenshots/08-settings-dark.jpg" width="260"> |
+
+| Creating an agent: pet & persona | Creating an agent: capabilities & effort |
+| :---: | :---: |
+| <img src="docs/screenshots/04-agent-pet.jpg" width="260"> | <img src="docs/screenshots/05-agent-capabilities.jpg" width="260"> |
+
+| New automation | Circular time picker |
+| :---: | :---: |
+| <img src="docs/screenshots/06-automation-form.jpg" width="260"> | <img src="docs/screenshots/06b-automation-time.jpg" width="260"> |
+
+| Dark effort slider (dot-matrix flame) | Dark Markdown & code detail |
+| :---: | :---: |
+| <img src="docs/screenshots/09-effort-slider-dark.jpg" width="260"> | <img src="docs/screenshots/02-markdown-render.jpg" width="260"> |
 
 ---
 
-Star Bot pairs a general-purpose agent backend with a **Flutter Android app** talking to the same REST + SSE `/v1` API. The backend is built on the [OpenHands Agent SDK](https://github.com/OpenHands/software-agent-sdk); the clients share a full-width answer canvas, live thinking trace, execution steps, source citations, agent roster, and automatic light/dark themes.
+## What it is
 
-- Python 3.12 + FastAPI + SSE, event-sourced sessions that can be resumed, interrupted, and approved
-- Works out of the box with Alibaba Cloud Model Studio (Qwen via OpenAI-compatible endpoint), or any compatible model
-- Full-text session search, token & cost analytics (CNY pricing), manual context compaction, cross-session references
-- Flutter 3.47 Android client with a material-glass shell, pet-shaped agent avatars, and a tactile effort slider
-- Local-first: no Docker or WSL required; terminal commands on Windows use PowerShell
+Star Bot is a **FastAPI backend** paired with a **Flutter Android app**, built on the [OpenHands Agent SDK](https://github.com/OpenHands/software-agent-sdk). It searches the web, reads pages, runs commands, writes files, and produces structured reports — asking before risky actions. Conversations can be paused, interrupted, and resumed; long ones can be compacted, and conclusions from other chats can be pulled into the current one.
 
-## What it can do
+Runs locally with no Docker or WSL required.
 
-| Capability | Details |
-|---|---|
-| **Adaptive agent presets** | `auto` answers simple questions directly and escalates to search, browser, terminal, or sub-agents when a task calls for it. Also `research`, `research_team`, and `general`. |
-| **Agent roster** | Create custom agents with names, pet avatars, personas, tool sets, and a default effort level. Each agent keeps its own long-term memory, so it actually remembers you across sessions. |
-| **Multi-agent rooms** | Group chats with `@mention` routing or round-table discussions where agents see each other's replies and share room memory. |
-| **Automations** | Daily, weekly, or interval schedules bound to an agent; results land in your session history and survive backend restarts. |
-| **Human-in-the-loop** | `risky` (default), `always`, or `never` approval modes before tool execution. |
-| **Artifacts & reports** | Structured Markdown reports, generated files, attachments, vision input, and Edge TTS speech output (no API key needed for TTS). |
-| **UI craft** | Three-step effort slider (Fast / Balanced / Deep) with light rocket-trail and dark single-pass shader flame animations, 26-week activity heatmap, cost breakdown rings, entrance choreography, and a reduced-motion switch. |
+## Highlights
 
-## Architecture
-
-```
-Android app / Flutter Android
-   │  REST + SSE (/v1)
-   ▼
-FastAPI (app/api.py)
-   ├── RuntimeManager / SessionRuntime (app/runtime.py)
-   │      ├── OpenHands Conversation (event sourcing, persistence, approval policy)
-   │      ├── EventBus (events.jsonl + SSE broadcast + Last-Event-ID replay)
-   │      └── Approvals / interrupts / artifacts
-   ├── Agent presets (app/agents.py)
-   │      ├── research / research_team / general / auto
-   │      └── custom bots + long-term memory
-   ├── Custom tools (app/tools/)
-   │      └── web_search / fetch_url (SSRF-guarded) / write_report
-   └── Storage
-          └── SQLite + per-session event logs, persistence state, workspaces
-```
+- **Effort, by feel**: Fast / Balanced / Deep. Tap a label or drag the thumb — it snaps and saves immediately. Light theme uses a white card with a rocket-trail orbit; dark theme uses a gradient card with a dot-matrix flame whose length and glow respond to the level.
+- **Agent roster**: Create agents like contacts — give them a name, a pet avatar (with blinking, breathing, and speaking mouth shapes), a persona, a capability set, and a default effort. Each agent has its own long-term memory, so it remembers what you told it across sessions. Export any agent to JSON to share it.
+- **Multi-agent rooms**: In group mode, `@mention` picks who replies, or turn-taking rotates through members. In round-table mode, each member sees what the others said, plus a shared room memory so context isn't lost when speakers change.
+- **Scheduled automations**: Bind a task to an agent and run it daily, on chosen weekdays, or every N minutes. Results stay in your history and scheduling continues after a restart.
+- **Reports & artifacts**: Structured Markdown reports with sources, PDF / Word / Excel / image attachment parsing, artifact preview, multi-message Markdown export, and speech playback (system voice first, backend fallback).
+- **The small things**: automatic light/dark themes, full-text session search with highlighted matches, a segmented context-usage ring, a 26-week activity heatmap, trend and share visualizations, haptics toggle, reduced-motion switch, three-step onboarding, and completion notifications.
 
 ## Quick start
 
-Copy the example environment file and add your own key:
-
-```bash
-cp .env.example .env
-# then set DASHSCOPE_API_KEY in .env
-```
-
-On Windows, double-click `start.bat` (it installs dependencies on first run). Or run manually:
+On Windows, double-click `start.bat` in the project root (dependencies install automatically on first run). Or run manually with Python 3.12:
 
 ```bash
 uv sync --python 3.12
 .venv/Scripts/python.exe run.py
 ```
 
-Then open <http://127.0.0.1:8000/docs> for the interactive API reference. The main dependencies are also listed in `requirements.txt`.
+Open <http://127.0.0.1:8000/docs> for interactive API docs. Dependencies are also listed in `requirements.txt`.
 
 ### Android client
 
@@ -77,18 +71,49 @@ flutter run                 # emulator
 flutter build apk --release # release APK
 ```
 
-In Settings → Backend URL, use `http://10.0.2.2:8000` for the Android emulator or your computer's LAN IP for a physical device.
+In Settings → Backend URL, use `http://10.0.2.2:8000` for the Android emulator or your computer's LAN IP for a physical device. Leave the token field empty if authentication is off.
 
 ## Configuration
 
-See `.env.example` for the full set of variables: `DASHSCOPE_API_KEY`, `DASHSCOPE_BASE_URL`, and the three model-tier defaults (`HARNESS_DEFAULT_MODEL_FAST`, `HARNESS_DEFAULT_MODEL`, `HARNESS_DEFAULT_MODEL_STRONG`). Optional `HARNESS_API_TOKEN` enables Bearer / `X-API-Key` authentication. Never commit your real `.env`.
+Copy the template and fill in your own values:
 
-## API overview
+```bash
+cp .env.example .env
+```
 
-All endpoints are prefixed with `/v1`: `/health`, `/models`, `/presets`, `/sessions`, `/search`, `/usage`, `/tts`, `/bots`, `/rooms`, `/automations`, `/artifacts`, and `/messages` (SSE streaming). `GET /v1/health` returns a `features` list so clients can adapt to the capabilities available on the server.
+| Variable | Default | Purpose |
+|---|---|---|
+| `DASHSCOPE_API_KEY` | — | Alibaba Cloud Model Studio key (required) |
+| `DASHSCOPE_BASE_URL` | DashScope compatible endpoint | OpenAI-compatible base URL |
+| `HARNESS_DEFAULT_MODEL_FAST` | `qwen3.8-flash` | Fast tier model |
+| `HARNESS_DEFAULT_MODEL` | `qwen3.8-flash` | Balanced tier model |
+| `HARNESS_DEFAULT_MODEL_STRONG` | `qwen3.8-max` | Deep tier model |
+| `HARNESS_DATA_DIR` | `./data` | Data root directory |
+| `HARNESS_HOST` / `HARNESS_PORT` | `127.0.0.1` / `8000` | Listen address and port |
+| `HARNESS_API_TOKEN` | empty | Enables access authentication when set |
+| `HARNESS_CORS_ORIGINS` | empty | Comma-separated origins or `*`; defaults to localhost only |
+| `HARNESS_SEARCH_PROVIDER` | `auto` | `auto` / `tavily` / `bocha` / `bing` / `duckduckgo` |
+| `TAVILY_API_KEY` / `BOCHA_API_KEY` | empty | Optional search provider keys |
+| `HARNESS_MAX_OUTPUT_TOKENS` | `8192` | Per-response output cap |
+| `HARNESS_LLM_TIMEOUT` | `180` | Model timeout in seconds |
+| `HARNESS_MAX_ITERATION_PER_RUN` | `150` | Max steps per run |
+| `HARNESS_MAX_OPEN_SESSIONS` | `12` | In-memory session cap; idle sessions are evicted |
+| `HARNESS_FETCH_MAX_CHARS` / `HARNESS_FETCH_MAX_BYTES` | `30000` / `3000000` | Web page fetch limits |
 
-## Notes
+`.env` is gitignored — never commit real credentials. Share `.env.example` instead.
 
-- This project stores conversations and generated files locally under `data/` (gitignored).
-- `vendor/software-agent-sdk/` contains the two editable OpenHands SDK packages required by `pyproject.toml`, so the backend runs after a plain `uv sync`.
-- See [README.md](README.md) for the full Chinese documentation, including API payloads, cost calculation, and security boundaries.
+In-app settings: backend URL, access token, default effort and model, confirmation policy (every / risky / automatic), theme (light / dark / system), haptics, message density, and reduced motion.
+
+## Directory layout
+
+```
+start.bat              One-click Windows launcher
+run.py                 Entry point
+.env.example           Environment template (no secrets)
+app/                   FastAPI backend: runtime, agent presets, rooms, automations, search, TTS
+star_bot_app/          Flutter Android client: chat, agents, rooms, automations, themes, shaders
+design/                App visual design specs and icons
+docs/demo.mp4          Full demo video
+docs/screenshots/      UI screenshots
+vendor/                Editable SDK packages required by the backend
+```
