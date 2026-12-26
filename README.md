@@ -2,6 +2,8 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
+[![GitHub stars](https://img.shields.io/github/stars/xpanagix/harness-bot?style=social)](https://github.com/xpanagix/harness-bot/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](pyproject.toml) [![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B.svg)](star_bot_app)
+
 > 一个后端，一个 App。把深度研究、多智能体编排与端到端执行，装进手机里。
 
 ## 完整演示
@@ -104,6 +106,8 @@ flutter build apk --release      # 产物：build\app\outputs\flutter-apk\app-re
 
 `请复制 `.env.example` 为 `.env` 并填入自己的密钥与模型档位，模板中的占位值不含任何真实凭据。
 
+
+> 如果 Star Bot 让你觉得有意思，点个 ⭐ 让更多人看到它；也欢迎提 Issue 聊聊想法。
 
 ---
 

@@ -2,6 +2,8 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
+[![GitHub stars](https://img.shields.io/github/stars/xpanagix/harness-bot?style=social)](https://github.com/xpanagix/harness-bot/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](pyproject.toml) [![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B.svg)](star_bot_app)
+
 > One backend, one polished app. Deep research, multi-agent orchestration, and hands-on execution — right in your pocket.
 
 ## Full Demo
@@ -102,6 +104,8 @@ flutter build apk --release      # build/app/outputs/flutter-apk/app-release.apk
 11. Transient feedback for copy, favorite, export, and quote validation floats from the top of the page (just below the top bar) via `design/widgets/app_toast.dart`, sharing one card style in light and dark; it slides away after about 2 seconds without intercepting taps or covering the composer. Toasts triggered inside drawers and sheets capture the root overlay before the sheet closes, so they stay visible.
 
 Copy `.env.example` to `.env` and fill in your own key and model tiers; the template holds placeholders only.
+
+> If Star Bot looks interesting, a ⭐ helps others find it. Ideas and issues are always welcome.
 
 ---
 
