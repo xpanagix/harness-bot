@@ -1,0 +1,28 @@
+# Harness VC 运行依赖
+# 在项目根目录任选一种方式：
+#   uv pip install -r requirements.txt
+#   pip install -r requirements.txt
+#   或逐条安装（最后两个本地 SDK 包也必须安装）
+#
+# 注意：下方 -e 路径相对于项目根目录，请勿移动 requirements.txt 单独执行。
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+sse-starlette>=2.1.3
+python-dotenv>=1.0.1
+pydantic-settings>=2.6.0
+httpx[socks]>=0.28.0
+edge-tts>=7.0.0
+beautifulsoup4>=4.12.0
+trafilatura>=2.0.0
+python-multipart>=0.0.12
+
+# 附件解析：图片 / PDF / Word / Excel
+Pillow>=10.0.0
+pypdf>=5.0.0
+python-docx>=1.1.0
+openpyxl>=3.1.0
+
+# OpenHands Agent SDK（项目内 vendor 版本，必须保留 -e）
+-e ./vendor/software-agent-sdk/openhands-sdk
+-e ./vendor/software-agent-sdk/openhands-tools

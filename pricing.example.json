@@ -1,0 +1,5 @@
+{
+  "qwen3.8-27b": {"input": 3, "output": 12, "cache_read": 0.6, "cache_write": 3.75},
+  "deepseek-v4-pro-0813": {"input": 9, "output": 27, "cache_read": 0.9, "cache_write": 11.25},
+  "qwen3.8-2.4t-a95b": {"input": 12, "output": 36, "cache_read": 1.2, "cache_write": 15}
+}

@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-palette="default" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kelivo Design System · 整合样式板</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="icons-inline.css">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: color-mix(in srgb, var(--primary) 22%, transparent); }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; }
+
+  .ic {
+    display: inline-block;
+    width: 20px; height: 20px;
+    background: currentColor;
+    -webkit-mask: var(--i) center / contain no-repeat;
+    mask: var(--i) center / contain no-repeat;
+    flex: none;
+  }
+  .ic.s14 { width: 14px; height: 14px; }
+  .ic.s16 { width: 16px; height: 16px; }
+  .ic.s18 { width: 18px; height: 18px; }
+  .ic.s20 { width: 20px; height: 20px; }
+  .ic.s22 { width: 22px; height: 22px; }
+  .ic.s28 { width: 28px; height: 28px; }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; gap: 20px;
+    height: 64px; padding: 0 32px;
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    backdrop-filter: blur(18px) saturate(1.2);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand .mark {
+    width: 28px; height: 28px; display: grid; place-items: center;
+    border-radius: 9px; color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+  }
+  .brand small { font-weight: 400; color: var(--on-surface-variant); margin-left: 2px; }
+  .nav { display: flex; gap: 18px; margin-left: 12px; font-size: 13px; color: var(--on-surface-variant); }
+  .nav a:hover { color: var(--on-surface); }
+  .controls { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+  .select, .seg {
+    height: 34px; display: flex; align-items: center; gap: 6px;
+    padding: 0 10px; border-radius: 9px;
+    border: 1px solid var(--hairline-strong);
+    background: var(--card); font-size: 13px;
+  }
+  .select select {
+    appearance: none; border: 0; background: transparent; color: inherit;
+    font: inherit; padding-right: 16px; outline: none; cursor: pointer;
+  }
+  .seg { padding: 3px; gap: 2px; }
+  .seg button {
+    height: 26px; padding: 0 10px; border: 0; border-radius: 6px;
+    background: transparent; color: var(--on-surface-variant);
+    font-size: 12px; cursor: pointer;
+  }
+  .seg button.on { background: var(--surface-fill); color: var(--on-surface); }
+
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 32px 80px; }
+
+  .hero {
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 56px;
+    padding: 72px 0 56px; align-items: center;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .eyebrow {
+    font-size: 11px; letter-spacing: 0.14em; font-weight: 600;
+    color: var(--primary); text-transform: uppercase; margin-bottom: 18px;
+  }
+  h1 {
+    margin: 0; font-size: 62px; line-height: 1.03; letter-spacing: -0.045em;
+    font-weight: 600;
+  }
+  h1 span { color: var(--primary); }
+  .lede {
+    margin: 22px 0 0; max-width: 54ch; font-size: 15px; line-height: 1.8;
+    color: var(--on-surface-variant);
+  }
+  .stats { display: flex; gap: 28px; margin-top: 34px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -0.03em; font-weight: 600; }
+  .stat span { font-size: 12px; color: var(--on-surface-variant); }
+
+  .ladder-visual { position: relative; height: 300px; }
+  .ladder-visual .layer {
+    position: absolute; left: 0; right: 0;
+    border-radius: 16px; border: 1px solid var(--hairline);
+    padding: 14px 16px; font-size: 11px; color: var(--on-surface-variant);
+    background: var(--card);
+  }
+  .ladder-visual .l1 { top: 0; right: 96px; background: var(--surface); }
+  .ladder-visual .l2 { top: 48px; right: 48px; background: var(--card); }
+  .ladder-visual .l3 { top: 96px; right: 8px; background: var(--surface-fill); }
+  .ladder-visual .l4 { top: 156px; left: 32px; right: 32px; background: var(--surface-container-high); }
+  .ladder-visual .l5 { top: 216px; left: 64px; right: 0; background: var(--primary-container); border-color: transparent; color: var(--on-primary-container); }
+  .ladder-visual .tag { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; display: block; margin-bottom: 3px; }
+
+  section { padding: 64px 0 8px; border-bottom: 1px solid var(--hairline); }
+  section:last-of-type { border-bottom: 0; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 30px; }
+  .sec-num {
+    font-size: 11px; font-weight: 600; letter-spacing: .12em; color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  .sec-head h2 { margin: 0; font-size: 28px; letter-spacing: -0.03em; font-weight: 600; }
+  .sec-head p { margin: 0 0 0 auto; max-width: 52ch; font-size: 13px; line-height: 1.6; color: var(--on-surface-variant); }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .palette {
+    border: 1px solid var(--hairline); border-radius: var(--radius-chip);
+    background: var(--card); overflow: hidden; cursor: pointer;
+    transition: transform 200ms var(--ease-standard), border-color 200ms;
+  }
+  .palette:hover { transform: translateY(-2px); border-color: var(--hairline-strong); }
+  .palette.on { border-color: color-mix(in srgb, var(--primary) 55%, transparent); }
+  .palette .swatches { display: grid; grid-template-columns: 1fr 1fr; height: 92px; }
+  .palette .swatch { display: grid; place-items: end start; padding: 10px; font-size: 10px; letter-spacing: .06em; }
+  .palette .meta { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; }
+  .palette .name { font-size: 13px; font-weight: 600; }
+  .palette .en { font-size: 11px; color: var(--on-surface-variant); }
+
+  .role-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .role {
+    display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px;
+    border-radius: 999px; border: 1px solid var(--hairline); background: var(--card);
+    font-size: 11px; color: var(--on-surface-variant);
+  }
+  .role i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--hairline); }
+  .role b { color: var(--on-surface); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  .subhead { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--on-surface-variant); margin: 28px 0 12px; }
+
+  .chart { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .chart div { height: 42px; border-radius: 8px; position: relative; }
+  .chart span { position: absolute; left: 8px; bottom: 6px; font-size: 9px; font-family: ui-monospace, monospace; color: #fff; mix-blend-mode: difference; }
+
+  .surface-table {
+    width: 100%; border-collapse: collapse; font-size: 12px;
+    border: 1px solid var(--hairline); border-radius: var(--radius-section); overflow: hidden;
+  }
+  .surface-table th, .surface-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--hairline); }
+  .surface-table th { font-weight: 600; color: var(--on-surface-variant); background: var(--surface-fill); }
+  .surface-table tr:last-child td { border-bottom: 0; }
+  .surface-table code { font-family: ui-monospace, monospace; font-size: 11px; color: var(--on-surface-variant); }
+  .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; border: 1px solid var(--hairline); }
+
+  .type-specimen { border: 1px solid var(--hairline); border-radius: var(--radius-chip); background: var(--card); padding: 30px 30px 24px; }
+  .type-row { display: grid; grid-template-columns: 132px 1fr auto; gap: 20px; align-items: baseline; padding: 13px 0; border-top: 1px solid var(--hairline); }
+  .type-row:first-child { border-top: 0; padding-top: 0; }
+  .type-row .label { font-size: 11px; color: var(--on-surface-variant); letter-spacing: .04em; }
+  .type-row .token { font-family: ui-monospace, monospace; font-size: 10px; color: var(--on-surface-variant); }
+  .t-hero { font-size: 40px; font-weight: 600; letter-spacing: -.03em; line-height: 1.1; }
+  .t-title { font-size: 18px; font-weight: 600; }
+  .t-body { font-size: 15.7px; line-height: 1.5; }
+  .t-small { font-size: 13px; color: color-mix(in srgb, var(--on-surface) 70%, transparent); }
+  .t-tiny { font-size: 11px; color: color-mix(in srgb, var(--on-surface) 50%, transparent); }
+  .t-mono { font-family: ui-monospace, monospace; font-size: 11px; }
+
+  .shape-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .spec-card { border: 1px solid var(--hairline); border-radius: var(--radius-chip); background: var(--card); padding: 22px; }
+  .radius-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .radius-item { text-align: center; font-size: 10px; color: var(--on-surface-variant); }
+  .radius-item .box {
+    width: 64px; height: 64px; margin-bottom: 6px;
+    background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  }
+  .space-row { display: flex; align-items: flex-end; gap: 14px; }
+  .space-item { font-size: 10px; color: var(--on-surface-variant); text-align: center; }
+  .space-item i { display: block; width: 100%; height: 6px; border-radius: 3px; background: var(--primary); opacity: .75; margin-bottom: 6px; }
+
+  .motion-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+  .dur-row { display: grid; grid-template-columns: 90px 1fr 56px; gap: 12px; align-items: center; padding: 9px 0; font-size: 12px; }
+  .dur-row .bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--primary) 18%, transparent); overflow: hidden; }
+  .dur-row .bar i { display: block; height: 100%; border-radius: 3px; background: var(--primary); }
+  .dur-row code { font-family: ui-monospace, monospace; font-size: 10px; color: var(--on-surface-variant); text-align: right; }
+  .sheen-demo {
+    margin-top: 18px; padding: 18px; border-radius: 14px;
+    background: color-mix(in srgb, var(--primary-container) 30%, var(--surface));
+    display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600;
+  }
+  .sheen {
+    background: linear-gradient(100deg,
+      var(--on-surface) 38%,
+      color-mix(in srgb, var(--primary) 70%, white) 50%,
+      var(--on-surface) 62%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 2400ms linear infinite;
+  }
+  @keyframes sheen { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+  .press-demo {
+    margin-top: 18px; padding: 18px; border-radius: 14px; border: 1px solid var(--hairline);
+    background: var(--card); cursor: pointer; user-select: none;
+    transition: background 200ms var(--ease-standard), transform 200ms var(--ease-standard);
+    font-size: 13px;
+  }
+  .press-demo:active { background: color-mix(in srgb, var(--on-surface) 8%, var(--card)); transform: scale(.985); }
+
+  .icon-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .icon-cell {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 14px 6px 10px; border-radius: 12px; border: 1px solid transparent;
+    color: var(--on-surface);
+  }
+  .icon-cell:hover { border-color: var(--hairline); background: var(--card); }
+  .icon-cell span { font-size: 9px; color: var(--on-surface-variant); text-align: center; line-height: 1.2; overflow-wrap: anywhere; word-break: normal; }
+
+  .phone-board { display: grid; grid-template-columns: 390px 390px 1fr; gap: 26px; align-items: start; }
+  .phone {
+    width: 390px; height: 812px; border-radius: 50px; padding: 10px;
+    background: #0b0c0f; box-shadow: 0 24px 60px rgba(0,0,0,.16), 0 2px 0 rgba(255,255,255,.12) inset;
+    flex: none;
+  }
+  .phone .screen {
+    position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden;
+    background: var(--surface); color: var(--on-surface);
+    display: flex; flex-direction: column;
+  }
+  .island {
+    position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+    width: 104px; height: 26px; border-radius: 999px; background: #05060a; z-index: 12;
+  }
+  .statusbar {
+    height: 44px; flex: none; display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 0 22px 5px; font-size: 12px; font-weight: 600; letter-spacing: .01em;
+  }
+  .statusbar .right { display: flex; align-items: center; gap: 5px; }
+
+  .appbar {
+    height: 54px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 8px 0 6px;
+  }
+  .icon-btn {
+    width: 40px; height: 40px; display: grid; place-items: center;
+    border: 0; background: transparent; border-radius: 8px; color: var(--on-surface);
+    cursor: pointer; transition: background 160ms var(--ease-standard);
+  }
+  .icon-btn:hover { background: color-mix(in srgb, var(--on-surface) 6%, transparent); }
+  .icon-btn:active { background: color-mix(in srgb, var(--on-surface) 10%, transparent); }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%; flex: none;
+    display: grid; place-items: center; font-size: 12px; font-weight: 600;
+    color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    border: .5px solid color-mix(in srgb, var(--on-surface) 12%, transparent);
+  }
+  .app-titles { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .app-titles .t { font-size: 16px; font-weight: 500; letter-spacing: -.01em; }
+  .app-titles .s { font-size: 11px; color: color-mix(in srgb, var(--on-surface) 60%, transparent); }
+  .grow { flex: 1; }
+
+  .chat {
+    flex: 1; overflow: hidden; padding: 8px 0 6px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .msg { padding: 0 20px; }
+  .msg.user { display: flex; flex-direction: column; align-items: flex-end; padding: 0 16px; }
+  .msg.user .bubble {
+    max-width: 75%; padding: 12px; border-radius: 16px;
+    background: var(--user-bubble);
+    font-size: 15.7px; line-height: 1.5;
+  }
+  .msg.user .meta { font-size: 11px; color: color-mix(in srgb, var(--on-surface) 50%, transparent); margin-top: 4px; padding-right: 2px; }
+  .msg.assistant { display: flex; flex-direction: column; gap: 10px; }
+  .cot {
+    border-radius: 16px; padding: 4px 8px;
+    background: color-mix(in srgb, var(--primary-container) 30%, var(--surface));
+  }
+  .cot.dark-var { background: color-mix(in srgb, var(--primary-container) 25%, var(--surface)); }
+  .cot-head { display: flex; align-items: center; gap: 8px; height: 36px; font-size: 13px; font-weight: 600; }
+  .cot-head .elapsed { font-weight: 400; font-size: 11px; color: color-mix(in srgb, var(--on-surface) 55%, transparent); }
+  .cot-head .chev { margin-left: auto; color: color-mix(in srgb, var(--on-surface) 50%, transparent); }
+  .timeline { position: relative; padding: 2px 0 6px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 11.5px; top: 10px; bottom: 14px;
+    width: 1px; background: color-mix(in srgb, var(--primary) 22%, transparent);
+  }
+  .step { position: relative; display: grid; grid-template-columns: 24px 1fr; gap: 8px; padding: 7px 0; }
+  .step .dot {
+    width: 18px; height: 18px; margin-left: 2.5px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: color-mix(in srgb, var(--primary-container) 30%, var(--surface));
+    color: var(--primary);
+  }
+  .step .body { font-size: 12.5px; line-height: 1.32; }
+  .step .body .k { font-weight: 600; font-size: 13px; }
+  .step .body .muted { color: color-mix(in srgb, var(--on-surface) 55%, transparent); font-size: 11px; }
+  .step .body p { margin: 3px 0 0; color: color-mix(in srgb, var(--on-surface) 72%, transparent); }
+  .tool-line { display: flex; align-items: center; gap: 6px; }
+  .tool-line .chip {
+    font-size: 10px; padding: 2px 6px; border-radius: 6px;
+    background: color-mix(in srgb, var(--on-surface) 6%, transparent);
+    color: color-mix(in srgb, var(--on-surface) 62%, transparent);
+    font-family: ui-monospace, monospace;
+  }
+  .ok { color: var(--primary); }
+
+  .assistant-text { font-size: 15.7px; line-height: 1.5; }
+  .assistant-text p { margin: 0 0 8px; }
+  .assistant-text p:last-child { margin-bottom: 0; }
+  .assistant-text strong { font-weight: 600; }
+  .inline-cite {
+    display: inline-grid; place-items: center; min-width: 16px; height: 16px; padding: 0 4px;
+    border-radius: 5px; background: color-mix(in srgb, var(--primary) 10%, transparent);
+    color: var(--primary); font-size: 10px; font-weight: 600; vertical-align: 1px;
+  }
+  .sources {
+    display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+    padding: 8px 10px; min-height: 18px; border-radius: 20px;
+    border: .8px solid color-mix(in srgb, var(--on-surface) 10%, transparent);
+    font-size: 12px; font-weight: 600;
+    color: color-mix(in srgb, var(--on-surface) 86%, transparent);
+  }
+  .favs { display: flex; }
+  .fav {
+    width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--surface); border: .5px solid color-mix(in srgb, var(--on-surface) 8%, transparent);
+    font-size: 8px; color: var(--on-surface-variant); margin-left: -5px;
+  }
+  .fav:first-child { margin-left: 0; }
+
+  .actions { display: flex; gap: 4px; color: color-mix(in srgb, var(--on-surface) 55%, transparent); }
+  .actions button {
+    width: 28px; height: 28px; display: grid; place-items: center;
+    border: 0; background: transparent; border-radius: 6px; color: inherit; cursor: pointer;
+  }
+  .actions button:hover { background: color-mix(in srgb, var(--on-surface) 6%, transparent); color: var(--on-surface); }
+
+  .composer-wrap { flex: none; padding: 4px 12px 8px; }
+  .composer {
+    border-radius: 20px; border: 1px solid color-mix(in srgb, var(--outline) 20%, transparent);
+    background: var(--composer-fill);
+    backdrop-filter: blur(14px) saturate(1.15);
+    padding: 4px 0 0;
+    box-shadow: 0 1px 0 rgba(255,255,255,.06) inset;
+  }
+  [data-theme="dark"] .composer { border-color: color-mix(in srgb, var(--on-surface) 10%, transparent); }
+  .composer .ph { padding: 8px 16px 4px; font-size: 15px; color: color-mix(in srgb, var(--on-surface) 45%, transparent); }
+  .composer .row { display: flex; align-items: center; gap: 2px; padding: 0 8px 8px; }
+  .mini-btn {
+    width: 32px; height: 32px; display: grid; place-items: center;
+    border: 0; background: transparent; border-radius: 8px; color: var(--on-surface); cursor: pointer;
+  }
+  .mini-btn:hover { background: color-mix(in srgb, var(--on-surface) 6%, transparent); }
+  .mini-btn.model { width: 30px; height: 30px; }
+  .reason-pill {
+    height: 32px; padding: 0 8px; display: inline-flex; align-items: center; gap: 5px;
+    border: 0; border-radius: 8px; background: transparent; color: var(--on-surface);
+    font-size: 10px; font-weight: 600; cursor: pointer;
+  }
+  .reason-pill .badge {
+    background: color-mix(in srgb, var(--primary) 12%, transparent);
+    color: var(--primary); border-radius: 5px; padding: 2px 4px; font-size: 9px;
+  }
+  .send {
+    width: 32px; height: 32px; border-radius: 50%; border: 0; cursor: pointer;
+    display: grid; place-items: center;
+    background: var(--primary); color: var(--on-primary);
+  }
+  .send.off { background: color-mix(in srgb, var(--on-surface) 12%, transparent); color: color-mix(in srgb, var(--on-surface) 38%, transparent); }
+  .home-indicator { flex: none; height: 22px; display: grid; place-items: center; }
+  .home-indicator i { width: 124px; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--on-surface) 24%, transparent); }
+
+  .toast-mock {
+    position: absolute; top: 54px; left: 16px; right: 16px; z-index: 20;
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-radius: 14px;
+    background: color-mix(in srgb, var(--surface-container-high) 98%, transparent);
+    box-shadow: 0 4px 16px rgba(0,0,0,.10);
+    font-size: 15px; font-weight: 500;
+  }
+  .toast-mock .ic { color: var(--primary); }
+
+  .component-notes { display: flex; flex-direction: column; gap: 12px; }
+  .note-card {
+    border: 1px solid var(--hairline); border-radius: 14px; background: var(--card); padding: 16px;
+  }
+  .note-card h4 { margin: 0 0 10px; font-size: 13px; font-weight: 600; }
+  .note-card ul { margin: 0; padding-left: 16px; font-size: 11.5px; line-height: 1.7; color: var(--on-surface-variant); }
+  .note-card code { font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--primary); }
+  .anatomy { display: flex; flex-direction: column; gap: 8px; }
+  .anatomy .line { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--on-surface-variant); }
+  .anatomy .line b { color: var(--on-surface); font-weight: 600; min-width: 68px; }
+  .anatomy .line em { font-style: normal; font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--primary); }
+
+  .matrix { width: 100%; border-collapse: collapse; font-size: 12px; border: 1px solid var(--hairline); border-radius: 12px; overflow: hidden; }
+  .matrix th, .matrix td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+  .matrix th { background: var(--surface-fill); font-weight: 600; color: var(--on-surface-variant); }
+  .matrix tr:last-child td { border-bottom: 0; }
+  .matrix code { font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--primary); }
+  .matrix .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--primary); margin-right: 6px; }
+
+  .live-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .btn {
+    height: 38px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--hairline-strong);
+    background: var(--card); font-size: 13px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: background 160ms var(--ease-standard), transform 160ms var(--ease-standard);
+  }
+  .btn:active { transform: scale(.98); background: var(--surface-fill); }
+  .btn.primary { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+
+  .toggle { width: 44px; height: 26px; border-radius: 13px; border: 1px solid color-mix(in srgb, var(--on-surface) 13%, transparent); background: color-mix(in srgb, var(--on-surface) 8%, transparent); position: relative; cursor: pointer; transition: background 220ms var(--ease-standard), border-color 220ms; }
+  .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 220ms var(--ease-standard); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .toggle.on { background: var(--primary); border-color: transparent; }
+  .toggle.on::after { transform: translateX(18px); }
+  [data-theme="dark"] .toggle::after { background: #e9e9ea; }
+  [data-theme="dark"] .toggle { background: color-mix(in srgb, var(--on-surface) 16%, transparent); }
+  [data-theme="dark"] .toggle.on { background: var(--primary); }
+
+  .checkbox { width: 22px; height: 22px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--on-surface) 20%, transparent); display: grid; place-items: center; cursor: pointer; color: transparent; transition: background 180ms, border-color 180ms, color 180ms; }
+  .checkbox.on { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+  .sheet-stage { position: relative; margin-top: 18px; height: 260px; border-radius: 14px; border: 1px solid var(--hairline); overflow: hidden; background: var(--surface-fill); }
+  .sheet-stage .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.12); opacity: 0; transition: opacity 220ms; }
+  .stage-hint { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: var(--on-surface-variant); pointer-events: none; transition: opacity 160ms; }
+  .sheet-stage.open .stage-hint { opacity: 0; }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; border-radius: 20px 20px 0 0;
+    background: var(--surface); border-top: 1px solid var(--hairline);
+    padding: 8px 12px 12px; transform: translateY(102%); transition: transform 220ms var(--ease-standard);
+    box-shadow: 0 -8px 30px rgba(0,0,0,.06);
+  }
+  .sheet-stage.open .scrim { opacity: 1; }
+  .sheet-stage.open .sheet { transform: translateY(0); }
+  .handle { width: 40px; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--on-surface) 20%, transparent); margin: 0 auto 10px; }
+  .sheet h5 { margin: 0 0 8px; font-size: 18px; font-weight: 600; text-align: center; height: 26px; }
+  .sheet-row { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px; border-radius: 14px; background: var(--surface-fill); margin-bottom: 6px; font-size: 15px; font-weight: 500; }
+  .sheet-row .chev { margin-left: auto; color: color-mix(in srgb, var(--on-surface) 55%, transparent); }
+
+  footer { padding: 34px 0 10px; font-size: 11px; line-height: 1.7; color: var(--on-surface-variant); display: flex; gap: 24px; flex-wrap: wrap; }
+  footer b { color: var(--on-surface); }
+
+  @media (max-width: 1180px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; }
+    .ladder-visual { height: 280px; }
+    .phone-board { grid-template-columns: 390px 390px; }
+    .component-notes { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
+    .component-notes .note-card { flex: 1 1 260px; }
+  }
+  @media (max-width: 900px) {
+    .nav { display: none; }
+    h1 { font-size: 44px; }
+    .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .phone-board { grid-template-columns: 1fr; justify-items: center; }
+    .shape-grid, .motion-grid { grid-template-columns: 1fr; }
+    .icon-grid { grid-template-columns: repeat(6, 1fr); }
+    .sec-head p { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="mark"><i class="ic s18 ico-sparkles"></i></span>
+    Kelivo <small>Design System</small>
+  </div>
+  <nav class="nav">
+    <a href="#colors">色彩</a>
+    <a href="#surfaces">表面</a>
+    <a href="#type">字体</a>
+    <a href="#shape">形状</a>
+    <a href="#motion">动效</a>
+    <a href="#icons">图标</a>
+    <a href="#components">组件</a>
+    <a href="#interactions">交互</a>
+  </nav>
+  <div class="controls">
+    <label class="select">
+      <i class="ic s16 ico-palette"></i>
+      <select id="paletteSelect" aria-label="调色板">
+        <option value="default">默认 · Default</option>
+        <option value="blue">海霄蓝 · Aether Blue</option>
+        <option value="green">竹影绿 · Bamboo Green</option>
+        <option value="purple">暮紫韵 · Twilight Purple</option>
+        <option value="yellow">琥珀金 · Amber Gold</option>
+        <option value="smoky_rose">暮霭玫 · Smoky Rose</option>
+        <option value="terracotta">陶砂红 · Terracotta Clay</option>
+        <option value="monochrome">纸墨灰 · Frost Gray</option>
+        <option value="doc_theme">樱桃绿 · Verdant Mint</option>
+      </select>
+    </label>
+    <div class="seg" role="group" aria-label="主题">
+      <button id="themeLight" class="on" type="button"><i class="ic s14 ico-sun"></i></button>
+      <button id="themeDark" type="button"><i class="ic s14 ico-moon"></i></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" style="border-bottom:1px solid var(--hairline)">
+    <div>
+      <div class="eyebrow">Design read · extracted from source, not redrawn by memory</div>
+      <h1>安静，<br><span>但处处有回应。</span></h1>
+      <p class="lede">
+        一套以内容为主角的 AI 聊天设计语言：Material 3 语义色 + HCT 表层阶梯，
+        iOS 式按压与触感，磨砂输入区、淡色用户气泡、裸排版助手消息，
+        以及一条带时间轴的「思维链」卡片。
+      </p>
+      <div class="stats">
+        <div class="stat"><b>9</b><span>静态调色板 + 自定义</span></div>
+        <div class="stat"><b>240</b><span>Lucide 名称映射</span></div>
+        <div class="stat"><b>4</b><span>响应式断点</span></div>
+        <div class="stat"><b>0</b><span>自绘图标</span></div>
+      </div>
+    </div>
+    <div class="ladder-visual" aria-hidden="true">
+      <div class="layer l1"><span class="tag">page</span>ColorScheme.surface</div>
+      <div class="layer l2"><span class="tag">card</span>surfaceCard · white 96%</div>
+      <div class="layer l3"><span class="tag">fill</span>surfaceFill · onSurface 5%</div>
+      <div class="layer l4"><span class="tag">container high</span>容器阶梯</div>
+      <div class="layer l5"><span class="tag">primary container</span>选中 / 思维链</div>
+    </div>
+  </section>
+
+  <section id="colors">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>色彩</h2>
+      <p>9 套调色板全部实现 M3 全角色；选择任意一套可实时切换整页与两台设备预览。</p>
+    </div>
+    <div class="grid-3" id="paletteGrid"></div>
+
+    <div class="subhead">默认调色板 · 语义角色</div>
+    <div class="role-strip" id="roleStrip"></div>
+
+    <div class="subhead">语义色 / 图表序列</div>
+    <div class="grid-4" style="margin-bottom:14px">
+      <div class="note-card"><h4>success</h4><div style="display:flex;gap:8px"><i class="sw" style="background:#2E7D32"></i><i class="sw" style="background:#81C784"></i></div><div class="t-small" style="margin-top:8px;font-size:11px">#2E7D32 / #81C784 · 与 primary harmonize</div></div>
+      <div class="note-card"><h4>warning</h4><div style="display:flex;gap:8px"><i class="sw" style="background:#F57C00"></i><i class="sw" style="background:#FFB74D"></i></div><div class="t-small" style="margin-top:8px;font-size:11px">#F57C00 / #FFB74D · 与 primary harmonize</div></div>
+      <div class="note-card"><h4>search highlight</h4><div style="display:flex;gap:8px"><i class="sw" style="background:#FFD700"></i><i class="sw" style="background:#B8860B"></i></div><div class="t-small" style="margin-top:8px;font-size:11px">#FFD700 / #B8860B · alpha 0.55</div></div>
+      <div class="note-card"><h4>error</h4><div style="display:flex;gap:8px"><i class="sw" style="background:#BB0947"></i><i class="sw" style="background:#FCB4BD"></i></div><div class="t-small" style="margin-top:8px;font-size:11px">#BB0947 / #FCB4BD · 来自 ColorScheme</div></div>
+    </div>
+    <div class="chart" id="chartLight"></div>
+    <div class="chart" id="chartDark" style="margin-top:8px"></div>
+  </section>
+
+  <section id="surfaces">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>表面阶梯</h2>
+      <p>页面不是白色，卡片也不是白色。所有层级由 HCT tone 或 alpha 混合推导，发丝线只负责收边。</p>
+    </div>
+    <div class="shape-grid">
+      <table class="surface-table">
+        <thead><tr><th>Token</th><th>Light</th><th>Dark</th></tr></thead>
+        <tbody>
+          <tr><td>page</td><td><span class="sw" style="background:#F7F7F7"></span><code>#F7F7F7</code></td><td><span class="sw" style="background:#121213"></span><code>#121213</code></td></tr>
+          <tr><td>card</td><td><span class="sw" style="background:#FEFEFE"></span><code>#FEFEFE</code></td><td><span class="sw" style="background:#2A2A2B"></span><code>#2A2A2B</code></td></tr>
+          <tr><td>surfaceFill</td><td><span class="sw" style="background:#ECECEC"></span><code>#ECECEC</code></td><td><span class="sw" style="background:#373737"></span><code>#373737</code></td></tr>
+          <tr><td>containerLow</td><td><span class="sw" style="background:#FBFBFB"></span><code>#FBFBFB</code></td><td><span class="sw" style="background:#19191A"></span><code>#19191A</code></td></tr>
+          <tr><td>containerHigh</td><td><span class="sw" style="background:#FEFEFE"></span><code>#FEFEFE</code></td><td><span class="sw" style="background:#212122"></span><code>#212122</code></td></tr>
+          <tr><td>hairline</td><td><span class="sw" style="background:#0000000F"></span><code>#0000000F</code></td><td><span class="sw" style="background:#FFFFFF14"></span><code>#FFFFFF14</code></td></tr>
+          <tr><td>hairlineStrong</td><td><span class="sw" style="background:#00000061"></span><code>#00000061</code></td><td><span class="sw" style="background:#FFFFFF42"></span><code>#FFFFFF42</code></td></tr>
+        </tbody>
+      </table>
+      <div class="spec-card">
+        <h4 style="margin:0 0 12px;font-size:13px">公式</h4>
+        <div class="anatomy">
+          <div class="line"><b>card</b><em>white 96% / 10%</em> over page</div>
+          <div class="line"><b>surfaceFill</b><em>onSurface 5% / 16%</em> over page</div>
+          <div class="line"><b>containers</b><em>white 72/55/35/85%</em> over page（light）</div>
+          <div class="line"><b>dark</b><em>black 28% · white 3/4.5/6/9%</em></div>
+          <div class="line"><b>layered</b><em>HCT tone +4 / +11</em>（设置项，默认关）</div>
+          <div class="line"><b>hairline</b><em>outlineVariant 6% / 8%</em></div>
+        </div>
+        <p style="font-size:11px;line-height:1.6;color:var(--on-surface-variant);margin:14px 0 0">
+          `outlineVariant` 在部分调色板是纯黑/纯白，必须乘 alpha 使用；不要直接当边框色。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>排版</h2>
+      <p>平台系统字体；Android 把 w500 归一为 w400、w600+ 归一为 w500，因此层级靠字号与透明度。</p>
+    </div>
+    <div class="type-specimen">
+      <div class="type-row"><span class="label">AppBar 标题</span><span class="t-title">Star Bot · 通用智能体</span><span class="token">18 / 600</span></div>
+      <div class="type-row"><span class="label">助手正文</span><span class="t-body">助手消息不套气泡，行高 1.5，让长文成为页面唯一主角。</span><span class="token">15.7 / 1.5</span></div>
+      <div class="type-row"><span class="label">正文（桌面）</span><span style="font-size:14px;line-height:1.5">桌面端整体收紧 1.7px，配合侧栏提高信息密度。</span><span class="token">14 / 1.5</span></div>
+      <div class="type-row"><span class="label">推理标题</span><span style="font-size:13px;font-weight:600">Deep Thinking <span style="font-weight:400;font-size:11px;opacity:.55">(3.2s)</span></span><span class="token">13 / 600</span></div>
+      <div class="type-row"><span class="label">推理正文</span><span style="font-size:12.5px;line-height:1.32;max-width:70ch;color:color-mix(in srgb, var(--on-surface) 72%, transparent)">先拆解约束，再检索资料，最后把预算与排期压缩成一页。</span><span class="token">12.5 / 1.32</span></div>
+      <div class="type-row"><span class="label">次级信息</span><span class="t-small">用户名 13 @70% · 时间 11 @50%</span><span class="token">13 / 11</span></div>
+      <div class="type-row"><span class="label">等宽</span><span class="t-mono">web_search · 480ms · 2.4k tokens</span><span class="token">11 mono</span></div>
+    </div>
+  </section>
+
+  <section id="shape">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>形状、间距与阴影</h2>
+      <p>容器 12/14/16/20 按层级取用；交互按钮统一 8；胶囊与拖拽条完整圆角。</p>
+    </div>
+    <div class="shape-grid">
+      <div class="spec-card">
+        <div class="subhead" style="margin-top:0">圆角</div>
+        <div class="radius-row">
+          <div class="radius-item"><div class="box" style="border-radius:8px"></div>8</div>
+          <div class="radius-item"><div class="box" style="border-radius:12px"></div>12</div>
+          <div class="radius-item"><div class="box" style="border-radius:14px"></div>14</div>
+          <div class="radius-item"><div class="box" style="border-radius:16px"></div>16</div>
+          <div class="radius-item"><div class="box" style="border-radius:20px"></div>20</div>
+          <div class="radius-item"><div class="box" style="border-radius:28px"></div>28</div>
+        </div>
+        <div class="subhead">间距</div>
+        <div class="space-row">
+          <div class="space-item" style="width:24px"><i style="height:4px"></i>4</div>
+          <div class="space-item" style="width:34px"><i style="height:8px"></i>8</div>
+          <div class="space-item" style="width:46px"><i style="height:12px"></i>12</div>
+          <div class="space-item" style="width:58px"><i style="height:16px"></i>16</div>
+          <div class="space-item" style="width:70px"><i style="height:20px"></i>20</div>
+        </div>
+      </div>
+      <div class="spec-card">
+        <div class="subhead" style="margin-top:0">阴影</div>
+        <div style="display:flex;gap:16px;margin-top:8px">
+          <div style="flex:1;padding:22px;border-radius:12px;background:var(--card);border:1px solid var(--hairline);box-shadow:var(--shadow-soft);font-size:11px;color:var(--on-surface-variant)">soft · 0 6 18 @5%</div>
+          <div style="flex:1;padding:22px;border-radius:14px;background:var(--card);border:1px solid var(--hairline);box-shadow:var(--shadow-toast);font-size:11px;color:var(--on-surface-variant)">toast · 0 4 16 @10%</div>
+        </div>
+        <p style="font-size:11px;line-height:1.6;color:var(--on-surface-variant);margin:16px 0 0">
+          除输入区与悬浮控件外不使用玻璃；其余层级只靠 surface ladder + 0.6px 发丝线。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="motion">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>动效</h2>
+      <p>短、轻、有终点。按压 200ms，展开 300ms，思维链光泽 2400ms 循环。</p>
+    </div>
+    <div class="motion-grid">
+      <div class="spec-card">
+        <div class="dur-row"><span>fast</span><div class="bar"><i style="width:18%"></i></div><code>180ms</code></div>
+        <div class="dur-row"><span>base</span><div class="bar"><i style="width:24%"></i></div><code>240ms</code></div>
+        <div class="dur-row"><span>press</span><div class="bar"><i style="width:20%"></i></div><code>200ms</code></div>
+        <div class="dur-row"><span>sheet</span><div class="bar"><i style="width:22%"></i></div><code>220ms</code></div>
+        <div class="dur-row"><span>expand</span><div class="bar"><i style="width:30%"></i></div><code>300ms</code></div>
+        <div class="dur-row"><span>slow</span><div class="bar"><i style="width:32%"></i></div><code>320ms</code></div>
+        <div class="dur-row"><span>sheen</span><div class="bar"><i style="width:100%"></i></div><code>2400ms</code></div>
+        <div class="sheen-demo">
+          <i class="ic s18 ico-sparkles" style="color:var(--primary)"></i>
+          <span class="sheen">Deep Thinking</span>
+          <span style="font-weight:400;font-size:11px;opacity:.55">(3.2s)</span>
+        </div>
+        <div class="press-demo" id="pressDemo">按住我 · 颜色 tween + scale(0.985)，无 ripple</div>
+      </div>
+      <div class="spec-card">
+        <div class="subhead" style="margin-top:0">曲线</div>
+        <div class="anatomy">
+          <div class="line"><b>标准</b><em>easeOutCubic</em></div>
+          <div class="line"><b>强调</b><em>easeInOutCubicEmphasized</em></div>
+          <div class="line"><b>步骤</b><em>Cubic(0.2, 0.8, 0.2, 1)</em></div>
+          <div class="line"><b>对勾</b><em>easeOutBack · 220ms</em></div>
+        </div>
+        <div class="subhead">交互反馈</div>
+        <div class="anatomy">
+          <div class="line"><b>按压</b><em>onSurface 8%</em> 无 ripple</div>
+          <div class="line"><b>触感</b><em>light / soft / medium</em></div>
+          <div class="line"><b>开关</b><em>soft + 0.98 scale</em></div>
+          <div class="line"><b>完成</b><em>light 一次</em> 可关</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="icons">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>图标</h2>
+      <p>全部来自 Lucide（ISC），线性 24 视框，默认 stroke 2；不手绘、不自造。完整 240 条映射见 icons.md。</p>
+    </div>
+    <div class="icon-grid" id="iconGrid"></div>
+  </section>
+
+  <section id="components">
+    <div class="sec-head">
+      <span class="sec-num">07</span>
+      <h2>聊天组件</h2>
+      <p>明暗双端完整复刻：AppBar、思维链时间线、工具步骤、裸助手正文、来源 chip、操作行、磨砂输入区。</p>
+    </div>
+    <div class="phone-board">
+
+      <!-- LIGHT PHONE -->
+      <div class="phone" data-theme="light" data-palette="default" id="phoneLight">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="right">
+              <i class="ic s14 ico-signal"></i>
+              <i class="ic s14 ico-wifi"></i>
+              <i class="ic s16 ico-battery-full"></i>
+            </span>
+          </div>
+          <div class="appbar">
+            <button class="icon-btn" aria-label="打开抽屉"><i class="ic s14 ico-menu"></i></button>
+            <div class="avatar">S</div>
+            <div class="app-titles">
+              <span class="t">Star Bot</span>
+              <span class="s">Qwen 3.8 · 通用智能体</span>
+            </div>
+            <span class="grow"></span>
+            <button class="icon-btn" aria-label="会话地图"><i class="ic s20 ico-map"></i></button>
+            <button class="icon-btn" aria-label="新建会话"><i class="ic s22 ico-message-circle-plus"></i></button>
+          </div>
+
+          <div class="toast-mock">
+            <i class="ic s22 ico-circle-check"></i>
+            <span>已复制回答</span>
+          </div>
+
+          <div class="chat">
+            <div class="msg user">
+              <div class="bubble">帮我把这版方案压缩成一页纸，重点保留预算和排期。</div>
+              <div class="meta">你 · 14:02</div>
+            </div>
+
+            <div class="msg assistant">
+              <div class="cot">
+                <div class="cot-head">
+                  <i class="ic s18 ico-sparkles" style="color:var(--primary)"></i>
+                  <span class="sheen">Deep Thinking</span>
+                  <span class="elapsed">(3.2s)</span>
+                  <i class="ic s16 chev ico-chevron-up"></i>
+                </div>
+                <div class="timeline">
+                  <div class="step">
+                    <span class="dot"><i class="ic s14 ico-brain"></i></span>
+                    <div class="body">
+                      <div class="k">梳理约束</div>
+                      <p>一页纸、预算上限、四周排期，三个约束互相牵制。</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <span class="dot"><i class="ic s14 ok ico-check"></i></span>
+                    <div class="body">
+                      <div class="tool-line"><span class="k">web_search</span><span class="chip">480ms</span><span class="ok" style="font-size:10px">完成</span></div>
+                      <p>核对同类项目的成本区间，去掉两个高估项。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="assistant-text">
+                <p>可以。压缩后只留三段：<strong>目标</strong>、<strong>预算</strong>、<strong>排期</strong>。</p>
+                <p>预算按 42 万封顶，预留 8% 缓冲；四周拆成两周交付 + 一周联调 + 一周灰度。<span class="inline-cite">1</span></p>
+              </div>
+
+              <div class="sources">
+                <span class="favs"><span class="fav">S</span><span class="fav">N</span><span class="fav">D</span></span>
+                3 条来源
+              </div>
+
+              <div class="actions">
+                <button aria-label="复制"><i class="ic s16 ico-copy"></i></button>
+                <button aria-label="重新生成"><i class="ic s16 ico-refresh-cw"></i></button>
+                <button aria-label="朗读"><i class="ic s16 ico-volume-2"></i></button>
+                <button aria-label="翻译"><i class="ic s16 ico-languages"></i></button>
+                <button aria-label="更多"><i class="ic s16 ico-ellipsis"></i></button>
+              </div>
+            </div>
+
+            <div class="msg user">
+              <div class="bubble" style="padding:10px 12px">把预算再压 10%。</div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="composer">
+              <div class="ph">给 Star Bot 发消息…</div>
+              <div class="row">
+                <button class="mini-btn model" aria-label="模型"><i class="ic s20 ico-boxes"></i></button>
+                <button class="mini-btn" aria-label="搜索"><i class="ic s20 ico-globe"></i></button>
+                <button class="reason-pill" aria-label="推理强度">
+                  <i class="ic s16 ico-brain"></i><span class="badge">high</span>
+                </button>
+                <button class="mini-btn" aria-label="工作区"><i class="ic s20 ico-folder-code"></i></button>
+                <span class="grow"></span>
+                <button class="mini-btn" aria-label="更多"><i class="ic s20 ico-plus"></i></button>
+                <button class="mini-btn" aria-label="语音"><i class="ic s20 ico-mic"></i></button>
+                <button class="send" aria-label="发送"><i class="ic s18 ico-arrow-up"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator"><i></i></div>
+        </div>
+      </div>
+
+      <!-- DARK PHONE -->
+      <div class="phone" data-theme="dark" data-palette="default" id="phoneDark">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="statusbar">
+            <span>9:41</span>
+            <span class="right">
+              <i class="ic s14 ico-signal"></i>
+              <i class="ic s14 ico-wifi"></i>
+              <i class="ic s16 ico-battery-full"></i>
+            </span>
+          </div>
+          <div class="appbar">
+            <button class="icon-btn" aria-label="打开抽屉"><i class="ic s14 ico-menu"></i></button>
+            <div class="avatar">S</div>
+            <div class="app-titles">
+              <span class="t">Star Bot</span>
+              <span class="s">深度研究 · 进行中</span>
+            </div>
+            <span class="grow"></span>
+            <button class="icon-btn" aria-label="会话地图"><i class="ic s20 ico-map"></i></button>
+            <button class="icon-btn" aria-label="临时会话"><i class="ic s22 ico-message-circle-dashed"></i></button>
+          </div>
+
+          <div class="chat">
+            <div class="msg user">
+              <div class="bubble">对比这两份财报，把风险点列出来。</div>
+              <div class="meta">你 · 14:08</div>
+            </div>
+
+            <div class="msg assistant">
+              <div class="cot dark-var">
+                <div class="cot-head">
+                  <i class="ic s18 ico-brain" style="color:var(--primary)"></i>
+                  <span>已深度思考</span>
+                  <span class="elapsed">(6.4s)</span>
+                  <i class="ic s16 chev ico-chevron-down"></i>
+                </div>
+                <div class="timeline">
+                  <div class="step">
+                    <span class="dot"><i class="ic s14 ico-check"></i></span>
+                    <div class="body">
+                      <div class="k">提取财务指标</div>
+                      <p style="max-height:34px;overflow:hidden">营收、毛利率、经营现金流、应收账款周转天数，四项先对齐口径。</p>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <span class="dot"><i class="ic s14 ok ico-terminal"></i></span>
+                    <div class="body">
+                      <div class="tool-line"><span class="k">python · 计算</span><span class="chip">1.8s</span><span class="ok" style="font-size:10px">完成</span></div>
+                      <p>生成对比表并标记异常项。</p>
+                      <div style="margin-top:6px;background:color-mix(in srgb,var(--on-surface) 6%,transparent);border-radius:8px;padding:8px;font-family:ui-monospace,monospace;font-size:10px;line-height:1.5;color:color-mix(in srgb,var(--on-surface) 72%,transparent)">
+                        &gt; risks = detect(df, z=2.5)<br>
+                        &gt; 2 anomalies · AR days ↑ 38%
+                      </div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <span class="dot"><i class="ic s14 ico-loader-circle"></i></span>
+                    <div class="body">
+                      <div class="k" style="color:var(--primary)">生成风险摘要…</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="assistant-text" style="color:color-mix(in srgb,var(--on-surface) 72%,transparent)">
+                <p>先给结论：应收账款周转天数上升 38%，是两份财报里最需要解释的异常。</p>
+              </div>
+
+              <div class="actions">
+                <button aria-label="复制"><i class="ic s16 ico-copy"></i></button>
+                <button aria-label="停止"><i class="ic s16 ico-circle-stop"></i></button>
+                <button aria-label="更多"><i class="ic s16 ico-ellipsis"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="composer">
+              <div class="ph">输入消息，或按住说话</div>
+              <div class="row">
+                <button class="mini-btn model" aria-label="模型"><i class="ic s20 ico-boxes"></i></button>
+                <button class="mini-btn" aria-label="工作区"><i class="ic s20 ico-folder-code"></i></button>
+                <button class="mini-btn" aria-label="工具"><i class="ic s20 ico-shield"></i></button>
+                <span class="grow"></span>
+                <button class="mini-btn" aria-label="添加"><i class="ic s20 ico-x"></i></button>
+                <button class="send" aria-label="停止生成"><i class="ic s18 ico-circle-stop"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator"><i></i></div>
+        </div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="component-notes">
+        <div class="note-card">
+          <h4>输入区 · Composer</h4>
+          <ul>
+            <li>圆角 <code>20</code>，磨砂 <code>sigma 14</code></li>
+            <li>填充 light <code>surface 82.36% + primary 2%</code>；dark <code>73.96% + onSurface 7%</code></li>
+            <li>边框 1px：light <code>outline 20%</code>，dark <code>onSurface 10%</code></li>
+            <li>文本框 <code>16 / 4 / 16 / 8</code>；底部行 <code>8 / 0 / 8 / 8</code></li>
+            <li>图标 20 + 6 padding = <code>32×32</code>；模型按钮 <code>30×30</code></li>
+            <li>发送圆钮 32，图标 18；生成中切 <code>stop</code>，200ms 旋转缩放</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h4>消息 · Message</h4>
+          <ul>
+            <li>用户：右对齐，最大宽 <code>75%</code>，圆角 16，内边距 12</li>
+            <li>用户底色：light <code>primary 8%</code>，dark <code>15%</code></li>
+            <li>助手：裸排版，无背景无边框；字号 <code>15.7 / 14</code>，行高 1.5</li>
+            <li>外层：用户 <code>16 / 12</code>，助手 <code>20 / 12</code></li>
+            <li>操作行：<code>28×28</code>，图标 16，流式结束后 220ms 出现</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h4>思维链 · Timeline</h4>
+          <ul>
+            <li>圆角 16，内边距 <code>8 / 4</code></li>
+            <li>底色：light <code>primaryContainer 30%</code>，dark <code>25%</code></li>
+            <li>图标 18，图标列 24，间距 8，竖线 <code>x=11.5</code></li>
+            <li>步骤体 12.5 / 1.32；预览最高 100，上下 12/28 渐隐</li>
+            <li>展开/收起 <code>AnimatedSize 300ms</code></li>
+            <li>加载标题 2400ms 光泽循环</li>
+          </ul>
+        </div>
+        <div class="note-card">
+          <h4>来源 · 引用</h4>
+          <ul>
+            <li>来源 chip 圆角 20，描边 <code>0.8px</code></li>
+            <li>favicon 16，槽 18，重叠步进 11，最多 3 个</li>
+            <li>文案 12 semibold，内边距 <code>10 / 8</code></li>
+            <li>行内引用：<code>primary 10%</code> 底，圆角 5–8，10–11 semibold</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="interactions">
+    <div class="sec-head">
+      <span class="sec-num">08</span>
+      <h2>交互规格</h2>
+      <p>没有 ripple。所有按压 = 颜色 tween + 轻微缩放 + 触感；长按打开上下文，而不是隐藏功能。</p>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:18px">
+      <div class="note-card">
+        <h4>开关 · IosSwitch</h4>
+        <div style="display:flex;align-items:center;gap:14px;margin:6px 0 12px">
+          <div class="toggle on" data-toggle aria-label="示例开关"></div>
+          <div class="toggle" data-toggle aria-label="示例开关"></div>
+          <div class="checkbox on" data-check aria-label="示例复选框"><i class="ic s14 ico-check"></i></div>
+          <div class="checkbox" data-check aria-label="示例复选框"><i class="ic s14 ico-check"></i></div>
+        </div>
+        <ul>
+          <li>44×26，热区 44×44；滑块 20</li>
+          <li>220ms <code>easeOutCubic</code>；按压 0.98 / 100ms</li>
+          <li>切换触发 <code>Haptics.soft()</code></li>
+          <li>复选框 22，热区 32，描边 2，勾 220ms <code>easeOutBack</code></li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h4>Toast · 通知</h4>
+        <div class="live-row" style="margin-top:8px">
+          <button class="btn" id="toastBtn"><i class="ic s16 ico-circle-check"></i>显示 Toast</button>
+        </div>
+        <ul style="margin-top:14px">
+          <li>最大宽 400，圆角 14，内边距 <code>16 / 12</code></li>
+          <li>图标 22；文案 15 medium / 1.3</li>
+          <li>最多 3 条：每层 +8px、−3% 缩放、−20% 透明度</li>
+          <li>上滑 &gt;40px 或速度 &lt; −300 关闭；点击轻震动</li>
+        </ul>
+      </div>
+      <div class="note-card">
+        <h4>底部弹层 · Sheet</h4>
+        <div class="live-row" style="margin-top:8px;margin-bottom:12px">
+          <button class="btn" id="sheetBtn">打开示例 Sheet</button>
+        </div>
+        <ul>
+          <li>顶部圆角 20；拖拽条 40×4 @20%</li>
+          <li>220ms <code>easeOutCubic</code>；scrim <code>0.12 × progress</code></li>
+          <li>菜单行 48 / 双行 72；圆角 14，260ms</li>
+          <li>图标 20 + gap 10；标题 15 medium；副标题 12 @60%</li>
+        </ul>
+      </div>
+    </div>
+
+    <table class="matrix">
+      <thead>
+        <tr><th>手势 / 状态</th><th>行为</th><th>数值</th><th>反馈</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="swatch"></span>按压卡片</td><td><code>IosCardPress</code>：背景混合，无 ripple</td><td>200ms easeOutCubic；0.98</td><td>Haptics.soft</td></tr>
+        <tr><td><span class="swatch"></span>按压图标</td><td><code>IosIconButton</code>：按下 8%/12%，hover 6%</td><td>背景 160ms；颜色 200ms</td><td>Haptics.light（可选）</td></tr>
+        <tr><td><span class="swatch"></span>长按消息</td><td>打开「消息更多」sheet</td><td>500ms；移动 &gt;10px 取消</td><td>Haptics.medium</td></tr>
+        <tr><td><span class="swatch"></span>流式完成</td><td>操作行 Size + Fade 进入</td><td>220ms</td><td>Haptics.light（可关）</td></tr>
+        <tr><td><span class="swatch"></span>上滑对话</td><td>停止吸底；出现「回到底部」</td><td>距输入区 12，右侧 16</td><td>—</td></tr>
+        <tr><td><span class="swatch"></span>选择模式</td><td>底部工具栏；选中背景 primary 12%</td><td>工具栏磨砂 20，图标 18</td><td>Haptics.selection</td></tr>
+        <tr><td><span class="swatch"></span>复制</td><td>纯文本 / Markdown 两档</td><td>Toast 3s</td><td>Haptics.light</td></tr>
+        <tr><td><span class="swatch"></span>草稿</td><td>恢复/丢弃横幅；自动保存</td><td>输入停止 400ms 后保存</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <span><b>Kelivo Design System</b> · 从开源项目 Kelivo 的 Dart 源码逐项提取的设计事实。</span>
+    <span>图标 <b>Lucide</b> · ISC · 240 条映射 / 69 个随附 SVG</span>
+    <span>Kelivo 源代码为 AGPL-3.0；本样式板不包含其源码或自绘素材。</span>
+    <span>生成日期 2026-11-04</span>
+  </footer>
+</main>
+
+<script>
+  const palettes = {
+    default:      { zh: '默认',        en: 'Default',          light: '#4D5C92', dark: '#B6C4FF', surfaceL: '#F7F7F7', surfaceD: '#121213' },
+    blue:         { zh: '海霄蓝',      en: 'Aether Blue',      light: '#3E5E98', dark: '#ACC7FF', surfaceL: '#FDFBFF', surfaceD: '#1B1B1D' },
+    green:        { zh: '竹影绿',      en: 'Bamboo Green',     light: '#166C47', dark: '#87D7AA', surfaceL: '#FBFDF8', surfaceD: '#191C1A' },
+    purple:       { zh: '暮紫韵',      en: 'Twilight Purple',  light: '#5D5698', dark: '#C8BFFF', surfaceL: '#FFFBFF', surfaceD: '#1C1B1F' },
+    yellow:       { zh: '琥珀金',      en: 'Amber Gold',       light: '#855304', dark: '#FDB967', surfaceL: '#FFFBF9', surfaceD: '#1F1B16' },
+    smoky_rose:   { zh: '暮霭玫',      en: 'Smoky Rose',       light: '#824E6C', dark: '#F5B3D6', surfaceL: '#FFFBFF', surfaceD: '#201A1D' },
+    terracotta:   { zh: '陶砂红',      en: 'Terracotta Clay',  light: '#8B4E3B', dark: '#FFB59E', surfaceL: '#FFFBFF', surfaceD: '#221A18' },
+    monochrome:   { zh: '纸墨灰',      en: 'Frost Gray',       light: '#000000', dark: '#FFFFFF', surfaceL: '#F7F7F7', surfaceD: '#121213' },
+    doc_theme:    { zh: '樱桃绿',      en: 'Verdant Mint',     light: '#00B96B', dark: '#00B96B', surfaceL: '#F7F7F7', surfaceD: '#121213' }
+  };
+
+  const roles = [
+    ['primary', '#4D5C92'], ['primaryContainer', '#DCE1FF'], ['secondary', '#595D72'],
+    ['tertiary', '#75546F'], ['surface', '#F7F7F7'], ['onSurface', '#202020'],
+    ['error', '#BB0947'], ['inverseSurface', '#121213']
+  ];
+  const roleStrip = document.getElementById('roleStrip');
+  roleStrip.innerHTML = roles.map(([n, v]) =>
+    `<span class="role"><i style="background:${v}"></i>${n} <b>${v}</b></span>`).join('');
+
+  const chartLight = ['#2563EB','#0F8F83','#EA580C','#8B5CF6','#E11D48','#16A34A','#CA8A04','#0891B2'];
+  const chartDark = ['#60A5FA','#5EEAD4','#FB923C','#A78BFA','#FB7185','#86EFAC','#FACC15','#67E8F9'];
+  document.getElementById('chartLight').innerHTML = chartLight.map((c, i) => `<div style="background:${c}"><span>0${i + 1}</span></div>`).join('');
+  document.getElementById('chartDark').innerHTML = chartDark.map((c, i) => `<div style="background:${c}"><span>0${i + 1}</span></div>`).join('');
+
+  const grid = document.getElementById('paletteGrid');
+  grid.innerHTML = Object.entries(palettes).map(([id, p]) => `
+    <div class="palette${id === 'default' ? ' on' : ''}" data-palette-card="${id}" role="button" tabindex="0">
+      <div class="swatches">
+        <div class="swatch" style="background:${p.light};color:#fff">LIGHT</div>
+        <div class="swatch" style="background:${p.dark};color:#111">DARK</div>
+      </div>
+      <div class="meta">
+        <div><div class="name">${p.zh}</div><div class="en">${p.en}</div></div>
+        <div class="en" style="font-family:ui-monospace,monospace">${p.light}</div>
+      </div>
+    </div>`).join('');
+
+  const icons = [
+    'menu','plus','x','mic','arrow-up','globe','search','brain','folder-code','chevron-down','chevron-up','chevron-right',
+    'copy','refresh-cw','volume-2','circle-stop','languages','ellipsis','message-circle-plus','message-circle-dashed','settings','history',
+    'map','list-tree','palette','sun-moon','trash-2','pencil','pin','bot','shield','check','sparkles','image','camera','file','link',
+    'external-link','heart','database','terminal','boxes','circle-check','square-pen','folder-up','folder-down','earth','maximize-2',
+    'minimize-2','message-circle-more','panel-left','square-arrow-up-right','text-cursor-input','wand-sparkles','paperclip','stop-circle',
+    'loader-circle','wifi','battery-full','signal','triangle-alert','check-check','clock','zap','sun','moon','monitor','smartphone','panel-left-open'
+  ];
+  document.getElementById('iconGrid').innerHTML = icons.map(n =>
+    `<div class="icon-cell"><i class="ic s20 ico-${n}"></i><span>${n}</span></div>`).join('');
+
+  const root = document.documentElement;
+  const phoneLight = document.getElementById('phoneLight');
+  const phoneDark = document.getElementById('phoneDark');
+
+  function applyPalette(id) {
+    root.dataset.palette = id;
+    phoneLight.dataset.palette = id;
+    phoneDark.dataset.palette = id;
+    document.getElementById('paletteSelect').value = id;
+    document.querySelectorAll('[data-palette-card]').forEach(el =>
+      el.classList.toggle('on', el.dataset.paletteCard === id));
+  }
+
+  function applyTheme(mode) {
+    root.dataset.theme = mode;
+    document.getElementById('themeLight').classList.toggle('on', mode === 'light');
+    document.getElementById('themeDark').classList.toggle('on', mode === 'dark');
+  }
+
+  document.getElementById('paletteSelect').addEventListener('change', e => applyPalette(e.target.value));
+  document.getElementById('themeLight').addEventListener('click', () => applyTheme('light'));
+  document.getElementById('themeDark').addEventListener('click', () => applyTheme('dark'));
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('[data-palette-card]');
+    if (card) applyPalette(card.dataset.paletteCard);
+  });
+  grid.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('[data-palette-card]');
+    if (card) { e.preventDefault(); applyPalette(card.dataset.paletteCard); }
+  });
+
+  document.querySelectorAll('[data-toggle]').forEach(el =>
+    el.addEventListener('click', () => el.classList.toggle('on')));
+  document.querySelectorAll('[data-check]').forEach(el =>
+    el.addEventListener('click', () => el.classList.toggle('on')));
+
+  document.getElementById('toastBtn').addEventListener('click', () => {
+    const host = phoneLight.querySelector('.screen');
+    const old = host.querySelector('.toast-mock.live');
+    if (old) old.remove();
+    const toast = document.createElement('div');
+    toast.className = 'toast-mock live';
+    toast.innerHTML = '<i class="ic s22 ico-circle-check"></i><span>已复制回答</span>';
+    host.appendChild(toast);
+    setTimeout(() => toast.remove(), 2600);
+  });
+
+  const stage = document.createElement('div');
+  stage.className = 'sheet-stage';
+  stage.innerHTML = `
+    <div class="stage-hint">点击上方按钮展开菜单</div>
+    <div class="scrim"></div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <h5>工具</h5>
+      <div class="sheet-row"><i class="ic s20 ico-shield"></i>本地工具<i class="ic s18 chev ico-chevron-right"></i></div>
+      <div class="sheet-row"><i class="ic s20 ico-database"></i>MCP 服务器<i class="ic s18 chev ico-chevron-right"></i></div>
+      <div class="sheet-row"><i class="ic s20 ico-folder-code"></i>工作区<i class="ic s18 chev ico-chevron-right"></i></div>
+    </div>`;
+  document.getElementById('sheetBtn').closest('.note-card').appendChild(stage);
+  document.getElementById('sheetBtn').addEventListener('click', () => stage.classList.add('open'));
+  stage.querySelector('.scrim').addEventListener('click', () => stage.classList.remove('open'));
+</script>
+</body>
+</html>
