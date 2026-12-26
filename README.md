@@ -8,7 +8,7 @@
 
 ## 完整演示
 
-**[▶ 观看完整功能演示视频（108 秒 · MP4 · 24 MB）](docs/demo.mp4)**
+**[▶ 观看完整功能演示视频（108 秒 · MP4 · 24 MB）](docs/demo.mp4)**  |  [B站横屏讲解版](https://www.bilibili.com/video/BV1vxSLz5EUz) · [B站竖屏演示版](https://www.bilibili.com/video/BV1JdSLz9EXw)
 
 视频文件就在仓库 `docs/demo.mp4`，点开即可在线播放或下载。下面是视频里的界面截图。
 

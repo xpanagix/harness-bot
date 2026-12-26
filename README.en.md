@@ -8,7 +8,7 @@
 
 ## Full Demo
 
-**[▶ Watch the full demo video (108s · MP4 · 24 MB)](docs/demo.mp4)**
+**[▶ Watch the full demo video (108s · MP4 · 24 MB)](docs/demo.mp4)**  |  [Bilibili (16:9 walkthrough)](https://www.bilibili.com/video/BV1vxSLz5EUz) · [Bilibili (108s demo)](https://www.bilibili.com/video/BV1JdSLz9EXw)
 
 The video lives at `docs/demo.mp4` in this repo — click to play in the browser or download it. Here are stills taken straight from it.
 
