@@ -2,7 +2,7 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/xpanagix/harness-bot?style=social)](https://github.com/xpanagix/harness-bot/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](pyproject.toml) [![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B.svg)](star_bot_app)
+[![GitHub stars](https://img.shields.io/github/stars/xpanagix/harness-bot?style=social)](https://github.com/xpanagix/harness-bot/stargazers) [![Checks](https://img.shields.io/github/actions/workflow/status/xpanagix/harness-bot/ci.yml?label=checks)](https://github.com/xpanagix/harness-bot/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/xpanagix/harness-bot?display_name=tag)](https://github.com/xpanagix/harness-bot/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](pyproject.toml) [![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B.svg)](star_bot_app)
 
 > 一个后端，一个 App。把深度研究、多智能体编排与端到端执行，装进手机里。
 
@@ -61,7 +61,7 @@ uv sync --python 3.12
 .venv\Scripts\python.exe run.py
 ```
 
-> 若启动时报 `ModuleNotFoundError: No module named 'pydantic_settings'`，说明当前用的是系统 Python 3.13，而不是项目的 `.venv`（Python 3.12）。PowerShell 里激活虚拟环境不等于 VS Code 的「运行」按钮也会用虚拟环境：请按上面的命令显式调用 `.venv\Scripts\python.exe`，或直接双击 `start.bat`；在 VS Code 里用 `Python: Select Interpreter` 选中 `<project-root>/.venv/Scripts/python.exe`。
+> 若启动时报 `ModuleNotFoundError: No module named 'pydantic_settings'`，说明当前用的是系统 Python 3.13，而不是项目的 `.venv`（Python 3.12）。PowerShell 里激活虚拟环境不等于 VS Code 的「运行」按钮也会用虚拟环境：请按上面的命令显式调用 `.venv/Scripts/python.exe`，或直接双击 `start.bat`；在 VS Code 里用 `Python: Select Interpreter` 选中 `<project-root>/.venv/Scripts/python.exe`。
 
 依赖也可以手动安装，清单见 `requirements.txt`：
 
@@ -104,7 +104,7 @@ flutter build apk --release      # 产物：build\app\outputs\flutter-apk\app-re
 10. 空对话提供 4 条快捷指令，点一下直接填入输入框；长按任意消息可在「复制」与「引用到输入框」之间选择，引用会以 Markdown 引用块带入下一条消息；消息流按天自动插入日期分隔。
 11. 复制、收藏、导出、引用校验等瞬时提示统一从页面顶部（顶栏下方）浮出（`design/widgets/app_toast.dart`），浅色 / 深色共用同一套卡片；约 2 秒后自动上滑收起，期间不拦截点击，也不会盖住输入栏。抽屉、弹层里触发的提示会先捕获根 Overlay 再关闭自身，所以关掉弹层后提示仍然可见。
 
-`请复制 `.env.example` 为 `.env` 并填入自己的密钥与模型档位，模板中的占位值不含任何真实凭据。
+请复制 `.env.example` 为 `.env` 并填入自己的密钥与模型档位，模板中的占位值不含任何真实凭据。
 
 
 > 如果 Star Bot 让你觉得有意思，点个 ⭐ 让更多人看到它；也欢迎提 Issue 聊聊想法。
@@ -121,7 +121,7 @@ FastAPI (app/api.py)
    │
    ├── RuntimeManager / SessionRuntime (app/runtime.py)
    │      ├── OpenHands Conversation（事件溯源、持久化、确认策略）
-   │      ├── EventBus（events.jsonl + 实时 SSE 广播 + Last-Event-ID 续传）
+   │      ├── EventBus (events.jsonl + 实时 SSE 广播 + Last-Event-ID 续传)
    │      └── 审批 / 中断 / 工件
    │
    ├── Agent 预设 (app/agents.py)
@@ -284,3 +284,15 @@ vendor/
   software-agent-sdk/ 本地可编辑的 OpenHands SDK（已提交）
 data/                 SQLite / 事件日志 / 持久化 / 工作区（gitignored，启动时自动创建）
 ```
+
+---
+
+## 9. 参与与社区
+
+- [Discussions](https://github.com/xpanagix/harness-bot/discussions) —— 交流想法、展示用法、讨论 Roadmap
+- [Issues](https://github.com/xpanagix/harness-bot/issues) —— 报 Bug、提需求；带 `good first issue` 标签的任务适合首次贡献
+- [Contributing Guide](CONTRIBUTING.md) —— 本地开发与提交规范
+- [Releases](https://github.com/xpanagix/harness-bot/releases) —— 版本更新与发布说明
+- [Sponsors](https://github.com/sponsors/xpanagix) —— 支持项目持续迭代
+
+如果 Star Bot 帮到了你，点个 ⭐ 让更多人看到它。
