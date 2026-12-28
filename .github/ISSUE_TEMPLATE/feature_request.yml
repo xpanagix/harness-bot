@@ -1,0 +1,40 @@
+name: Feature request
+description: Suggest an idea or improvement for Star Bot
+title: '[Feature] '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For bigger ideas, feel free to start a [Discussion](https://github.com/xpanagix/harness-bot/discussions) first so we can shape it together.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Backend / API
+        - Flutter app / UI-UX
+        - Agents / memory / rooms
+        - Automations
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
