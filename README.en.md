@@ -2,7 +2,7 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/xpanagix/harness-bot?style=social)](https://github.com/xpanagix/harness-bot/stargazers) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](pyproject.toml) [![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B.svg)](star_bot_app)
+[![GitHub stars](https://img.shields.io/github/stars/xpanagix/harness-bot?style=social)](https://github.com/xpanagix/harness-bot/stargazers) [![Checks](https://img.shields.io/github/actions/workflow/status/xpanagix/harness-bot/ci.yml?label=checks)](https://github.com/xpanagix/harness-bot/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/xpanagix/harness-bot?display_name=tag)](https://github.com/xpanagix/harness-bot/releases/latest) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](pyproject.toml) [![Flutter 3.47](https://img.shields.io/badge/Flutter-3.47-02569B.svg)](star_bot_app)
 
 > One backend, one polished app. Deep research, multi-agent orchestration, and hands-on execution — right in your pocket.
 
@@ -257,3 +257,15 @@ docs/demo.mp4          Full demo video
 docs/screenshots/      UI screenshots
 vendor/                Editable SDK packages required by the backend
 ```
+
+---
+
+## 9. Community & contributing
+
+- [Discussions](https://github.com/xpanagix/harness-bot/discussions) — ideas, usage show-and-tell, roadmap
+- [Issues](https://github.com/xpanagix/harness-bot/issues) — bug reports and feature requests; look for `good first issue` to get started
+- [Contributing Guide](CONTRIBUTING.md) — local setup and PR checklist
+- [Releases](https://github.com/xpanagix/harness-bot/releases) — changelog and downloads
+- [Sponsors](https://github.com/sponsors/xpanagix) — support ongoing development
+
+If Star Bot looks interesting, a ⭐ helps others find it.
